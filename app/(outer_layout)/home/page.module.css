@@ -1557,3 +1557,98 @@
     gap: 14px;
   }
 }
+
+[data-theme="dark"] .featureStrip,
+[data-theme="dark"] .valuesSection,
+[data-theme="dark"] .testimonialCard {
+  border-color: var(--app-border);
+  background-color: var(--app-surface);
+  color: var(--app-foreground);
+}
+
+[data-theme="dark"] .featureStrip article,
+[data-theme="dark"] .valuesSection article {
+  border-color: var(--app-border);
+  color: var(--app-foreground);
+}
+
+[data-theme="dark"] .featureStrip h2,
+[data-theme="dark"] .valuesSection h3,
+[data-theme="dark"] .lifeGrid strong,
+[data-theme="dark"] .chartHeader strong,
+[data-theme="dark"] .testimonialPerson strong {
+  color: var(--app-foreground);
+}
+
+[data-theme="dark"] .featureStrip p,
+[data-theme="dark"] .savingsCopy > p,
+[data-theme="dark"] .missionCopy p,
+[data-theme="dark"] .valuesSection p,
+[data-theme="dark"] .testimonialsHeading > p,
+[data-theme="dark"] .testimonialPerson small,
+[data-theme="dark"] .lifeCopy > p,
+[data-theme="dark"] .lifePhotoTag span,
+[data-theme="dark"] .chartHeader > div span {
+  color: var(--app-muted);
+}
+
+[data-theme="dark"] .savingsCopy,
+[data-theme="dark"] .lifeSection,
+[data-theme="dark"] .missionSection,
+[data-theme="dark"] .testimonialsSection,
+[data-theme="dark"] .finalCta {
+  color: var(--app-foreground);
+}
+
+[data-theme="dark"] .savingsVisual {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(184, 243, 107, .14), transparent 28%),
+    #13271f;
+  box-shadow: inset 0 0 0 1px var(--app-border);
+}
+
+[data-theme="dark"] .chartWidget {
+  border-color: var(--app-border);
+  background: rgba(20, 37, 31, .94);
+}
+
+[data-theme="dark"] .chartGrowth,
+[data-theme="dark"] .featureIcon,
+[data-theme="dark"] .valuesSection article > span {
+  color: #b8f36b;
+  background: #1b4033;
+}
+
+[data-theme="dark"] .lifeGrid article {
+  border-color: var(--app-border);
+  background: var(--app-surface);
+}
+
+[data-theme="dark"] .lifePhoto {
+  background: #1c3028;
+}
+
+[data-theme="dark"] .lifePhotoTag {
+  border-color: var(--app-border);
+  color: #b8f36b;
+  background: rgba(20, 37, 31, .94);
+}
+
+[data-theme="dark"] .lifePhotoTag strong {
+  color: var(--app-foreground);
+}
+
+[data-theme="dark"] .testimonialCardFeatured {
+  color: #fff;
+  border-color: #0b7a5b;
+  background: #0b7a5b;
+}
+
+[data-theme="dark"] .testimonialCardFeatured .testimonialPerson small {
+  color: rgba(255, 255, 255, .68);
+}
+
+[data-theme="dark"] .testimonialCard:hover {
+  border-color: #397b60;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+}
