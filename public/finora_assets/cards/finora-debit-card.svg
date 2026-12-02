@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B7A5B"/><stop offset="1" stop-color="#073D35"/></linearGradient>
+    <radialGradient id="r" cx="80%" cy="20%" r="70%"><stop offset="0" stop-color="#B8F36B" stop-opacity=".45"/><stop offset="1" stop-color="#B8F36B" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="720" height="450" rx="42" fill="url(#g)"/>
+  <rect width="720" height="450" rx="42" fill="url(#r)"/>
+  <path d="M490-20C390 95 420 180 530 230S690 335 720 390V0Z" fill="#fff" opacity=".05"/>
+  <text x="52" y="82" font-family="Inter,Arial,sans-serif" font-size="38" font-weight="700" fill="#fff" letter-spacing="-1">FINORA</text>
+  <rect x="55" y="150" width="78" height="58" rx="12" fill="#E4D8A8" opacity=".95"/>
+  <path d="M94 151v56M56 179h76M74 151v56M114 151v56" stroke="#8D855D" stroke-width="2" opacity=".65"/>
+  <text x="55" y="285" font-family="Inter,Arial,sans-serif" font-size="24" fill="#fff" letter-spacing="4">••••  ••••  ••••  4829</text>
+  <text x="55" y="350" font-family="Inter,Arial,sans-serif" font-size="14" fill="#D7EEE5" letter-spacing="2">CARDHOLDER</text>
+  <text x="55" y="382" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="600" fill="#fff">ALEX MORGAN</text>
+  <text x="565" y="390" font-family="Inter,Arial,sans-serif" font-size="32" font-weight="700" fill="#fff" text-anchor="middle">VISA</text>
+  <text x="55" y="425" font-family="Inter,Arial,sans-serif" font-size="11" fill="#B8F36B">DEMO CARD • NOT FOR PAYMENT</text>
+</svg>
