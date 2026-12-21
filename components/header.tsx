@@ -16,7 +16,7 @@ export default function Header() {
       links: [
         ["Checking", "#personal"],
         ["Savings", "#insights"],
-        ["The Finorra Card", "#open-account"],
+        ["The Finorra Card", "/open-account"],
       ],
     },
     {
@@ -82,8 +82,8 @@ export default function Header() {
 
       <div className="actions">
         <ThemeToggle />
-        <a className="login" href="#login">Log in</a>
-        <a className="openAccount" href="#open-account">Open account</a>
+        <a className="login" href="/login">Log in</a>
+        <a className="openAccount" href="/open-account">Open account</a>
         <button
           type="button"
           className="menuButton"
@@ -112,7 +112,7 @@ export default function Header() {
           </details>
         ))}
         <a href="#about" onClick={() => setMobileOpen(false)}>Company</a>
-        <a href="#login" onClick={() => setMobileOpen(false)}>Log in</a>
+        <a href="/login" onClick={() => setMobileOpen(false)}>Log in</a>
       </div>
     </header>
   );

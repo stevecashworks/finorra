@@ -17,7 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme="light"
+      data-theme="dark"
       suppressHydrationWarning
       className={`${manrope.variable} h-full antialiased`}
     >
@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              '(function(){try{var t=localStorage.getItem("finorra-theme");if(t==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.classList.add("dark")}}catch(error){console.error("Could not read the saved theme preference.",error)}})()',
+              '(function(){try{var t=localStorage.getItem("finorra-theme");var theme=t==="light"?"light":"dark";document.documentElement.dataset.theme=theme;document.documentElement.classList.toggle("dark",theme==="dark")}catch(error){console.error("Could not read the saved theme preference.",error)}})()',
           }}
         />
       </head>

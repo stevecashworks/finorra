@@ -1,0 +1,237 @@
+.app {
+  --ink: #14251f;
+  --muted: #84918b;
+  display: flex;
+  min-height: 100vh;
+  color: var(--ink);
+  background: #f6f8f7;
+  font-size: 13px;
+}
+
+.sidebar {
+  position: fixed;
+  z-index: 20;
+  inset: 0 auto 0 0;
+  display: flex;
+  width: 246px;
+  flex-direction: column;
+  padding: 27px 17px 18px;
+  color: #e8f0ec;
+  background: #11251f;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 10px; color: #fff; font-size: 22px; font-weight: 780; letter-spacing: -.07em; text-decoration: none; }
+.brandMark { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 9px; color: #132720; background: #b8ef76; font-size: 23px; font-weight: 800; }
+.profile { margin: 37px 0 30px; padding: 13px 10px; border: 1px solid rgba(255,255,255,.09); border-radius: 10px; background: rgba(255,255,255,.035); }
+.navCaption { padding: 0 11px 11px; color: #81928a; font-size: 9px; font-weight: 750; letter-spacing: .14em; }
+.nav { display: grid; max-height: calc(100vh - 300px); overflow-y: auto; gap: 5px; }
+.navItem { display: flex; width: 100%; height: 42px; align-items: center; gap: 12px; padding: 0 12px; border-radius: 8px; color: #a7b5af; text-decoration: none; transition: background .18s ease, color .18s ease; }
+.navItem:hover { color: #fff; background: rgba(255,255,255,.06); }
+.navActive { color: #fff; background: #203b31; box-shadow: inset 3px 0 #b8ef76; }
+.navActive > svg { color: #c1ee8b; }
+.navItem span { flex: 1; font-size: 11px; font-weight: 570; }
+.sidebarBottom { margin-top: auto; }
+.signOut { display: flex; width: 100%; align-items: center; gap: 9px; padding: 13px 8px 0; border: 0; border-top: 1px solid rgba(255,255,255,.09); color: #8d9d95; background: transparent; cursor: pointer; font: inherit; font-size: 10px; text-align: left; }
+.signOut svg:last-child { margin-left: auto; color: #b8ef76; }
+.main { min-width: 0; min-height: 100vh; flex: 1; margin-left: 246px; }
+.topbar { position: sticky; z-index: 10; top: 0; display: flex; height: 67px; align-items: center; justify-content: space-between; padding: 0 clamp(24px, 4vw, 58px); border-bottom: 1px solid #e9eeeb; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); }
+.topbarActions { display: flex; align-items: center; gap: 12px; }
+.breadcrumb { display: flex; align-items: center; gap: 10px; color: #97a19d; font-size: 11px; }
+.breadcrumb strong { color: #3a4942; font-weight: 630; }
+.notificationButton,.iconButton { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid #e9eeeb; border-radius: 8px; color: #52615a; background: #fff; cursor: pointer; }
+.mobileMenuButton { display: none; }
+.closeMenuButton { display: none; }
+.content { width: min(1190px, 100%); margin: 0 auto; padding: 37px clamp(24px, 4vw, 58px); }
+.pageHeading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+.eyebrow { color: #188166; font-size: 9px; font-weight: 750; letter-spacing: .14em; }
+.pageHeading h1 { margin: 8px 0 0; color: #172820; font-size: 28px; font-weight: 650; }
+.pageHeading p { margin: 8px 0 0; color: #84918b; font-size: 12px; }
+.primaryButton { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 0; border-radius: 7px; color: #11251f; background: #b8ef76; cursor: pointer; font: inherit; font-size: 11px; font-weight: 700; }
+.primaryButton:disabled { cursor: wait; opacity: .65; }
+.error { margin: 0 0 18px; padding: 12px 14px; border-left: 3px solid #c34836; color: #8e3024; background: #fff0ed; font-size: 12px; }
+.copyMessage { margin: 0 0 18px; color: #17684f; font-size: 11px; }
+.status,.emptyState { color: #84918b; font-size: 12px; }
+.sectionLabel { display: flex; align-items: center; justify-content: space-between; margin: 28px 0 12px; }
+.sectionLabel h2,.formHeading h2 { margin: 0; color: #203129; font-size: 15px; font-weight: 650; }
+.sectionLabel span { color: #84918b; font-size: 11px; }
+.accountList,.listPanel,.formPanel,.loanHistory { border: 1px solid #e7ece9; border-radius: 8px; background: #fff; }
+.accountRow { display: grid; grid-template-columns: 42px minmax(150px,1fr) auto auto; align-items: center; gap: 15px; min-height: 86px; padding: 15px 19px; border-bottom: 1px solid #edf1ef; }
+.accountRow:last-child { border-bottom: 0; }
+.accountIcon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 8px; color: #0c765e; background: #e9f5ef; }
+.accountIdentity,.simpleRow > div,.loanRow > div { display: grid; gap: 6px; min-width: 0; }
+.accountIdentity > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.accountIdentity strong,.simpleRow strong,.loanRow strong { color: #203129; font-size: 12px; }
+.accountIdentity > span,.simpleRow span,.loanRow div > span { overflow-wrap: anywhere; color: #84918b; font-size: 10px; text-transform: capitalize; }
+.accountNumberLine { display: flex; min-width: 0; align-items: center; gap: 5px; }
+.accountNumberLine > span { overflow-wrap: anywhere; color: #84918b; font-size: 10px; text-transform: capitalize; }
+.copyNumberButton { display: grid; width: 27px; height: 27px; flex: 0 0 auto; place-items: center; border: 1px solid #e2e9e5; border-radius: 5px; color: #52615a; background: #fff; cursor: pointer; }
+.copyNumberButton:hover { color: #0c765e; background: #f2f8f4; }
+.mainBadge,.statusBadge { padding: 4px 7px; border-radius: 4px; color: #17684f; background: #e9f5ef; font-size: 9px; font-weight: 700; }
+.accountBalance { color: #203129; font-size: 14px; font-variant-numeric: tabular-nums; }
+.accountActions { display: flex; gap: 8px; }
+.accountActions button { padding: 7px 9px; border: 1px solid #e2e9e5; border-radius: 5px; color: #52615a; background: #fff; cursor: pointer; font: inherit; font-size: 10px; }
+.accountActions button:disabled { cursor: not-allowed; opacity: .48; }
+.policyNote,.formNote { color: #84918b; font-size: 10px; line-height: 1.5; }
+.formPanel { display: grid; max-width: 540px; gap: 14px; padding: 18px; }
+.formHeading { display: flex; align-items: center; justify-content: space-between; }
+.formPanel label { display: grid; gap: 6px; color: #46564e; font-size: 11px; font-weight: 650; }
+.formPanel input,.formPanel select,.formPanel textarea { width: 100%; min-height: 39px; padding: 9px 10px; border: 1px solid #dfe7e2; border-radius: 5px; color: #203129; background: #fff; font: inherit; font-size: 12px; }
+.formPanel textarea { resize: vertical; }
+.formPanel input:focus,.formPanel select:focus,.formPanel textarea:focus { outline: 2px solid #8ccf6b; outline-offset: 1px; }
+.formPanel .formNote { margin: 0; }
+.loanLayout { display: grid; grid-template-columns: minmax(270px, .75fr) minmax(0, 1.25fr); align-items: start; gap: 22px; }
+.loanHistory { padding: 0 18px 14px; }
+.loanHistory .sectionLabel { margin-top: 18px; }
+.loanRow,.simpleRow { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 18px; padding: 15px 0; border-top: 1px solid #edf1ef; }
+.loanRow time { color: #84918b; font-size: 10px; white-space: nowrap; }
+.listPanel { padding: 0 18px 16px; }
+.simpleRow { grid-template-columns: minmax(0,1fr) auto; }
+.simpleRow small { color: #84918b; font-size: 10px; font-weight: 400; }
+.emptyPanel { display: grid; min-height: 230px; justify-items: center; align-content: center; padding: 28px; border: 1px solid #e7ece9; border-radius: 8px; color: #0c765e; background: #fff; text-align: center; }
+.emptyPanel h2 { margin: 13px 0 6px; color: #203129; font-size: 15px; }
+.emptyPanel p { max-width: 400px; margin: 0; color: #84918b; font-size: 12px; line-height: 1.6; }
+.transferPanel { display: grid; max-width: 680px; gap: 20px; padding: clamp(18px, 4vw, 28px); border: 1px solid #e7ece9; border-radius: 10px; background: #fff; }
+.transferPanel > a { width: fit-content; text-decoration: none; }
+.transferHeading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; color: #0c765e; }
+.transferHeading h2 { margin: 0; color: #203129; font-size: 18px; font-weight: 680; }
+.transferHeading p { margin: 8px 0 0; color: #84918b; font-size: 12px; line-height: 1.6; }
+.pinInstructions { padding: 15px 16px; border: 1px solid #e2ece5; border-radius: 7px; color: #46564e; background: #f7faf8; font-size: 11px; line-height: 1.65; }
+.pinInstructions strong { color: #203129; }
+.pinInstructions ul { display: grid; gap: 5px; margin: 9px 0; padding-left: 18px; }
+.pinInstructions p { margin: 8px 0 0; color: #64746c; }
+.transferForm { display: grid; max-width: 500px; gap: 15px; }
+.transferForm label { display: grid; gap: 7px; color: #46564e; font-size: 11px; font-weight: 650; }
+.transferForm input,.transferForm select { width: 100%; min-height: 42px; padding: 10px 11px; border: 1px solid #dfe7e2; border-radius: 6px; color: #203129; background: #fff; font: inherit; font-size: 12px; }
+.transferForm input:focus,.transferForm select:focus { outline: 2px solid #8ccf6b; outline-offset: 1px; }
+.transferForm input:disabled,.transferForm select:disabled { cursor: not-allowed; background: #f3f6f4; }
+.transferForm .formNote { margin: 0; line-height: 1.6; }
+.transferNotice { margin: 0; color: #17684f; font-size: 11px; line-height: 1.6; }
+.transferSuccess { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px; border: 1px solid #cfe7d9; border-radius: 6px; color: #17684f; background: #f1f8f3; font-size: 12px; line-height: 1.5; }
+.confirmedRecipient { display: grid; gap: 5px; padding: 13px; border: 1px solid #cfe7d9; border-radius: 6px; background: #f5faf6; }
+.confirmedRecipient > span { color: #64746c; font-size: 9px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.confirmedRecipient > strong { color: #203129; font-size: 13px; }
+.confirmedRecipient > small { color: #84918b; font-size: 10px; text-transform: capitalize; }
+.confirmedRecipient button { justify-self: start; padding: 4px 0; border: 0; color: #17684f; background: transparent; cursor: pointer; font: inherit; font-size: 10px; font-weight: 650; text-decoration: underline; }
+.confirmedRecipient button:disabled { cursor: not-allowed; opacity: .6; }
+.transferDialogBackdrop { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(15, 31, 25, .48); }
+.transferDialog { position: relative; display: grid; width: min(100%, 430px); justify-items: center; gap: 12px; padding: 30px 26px 24px; border: 1px solid #e7ece9; border-radius: 12px; background: #fff; box-shadow: 0 24px 70px rgba(0,0,0,.2); text-align: center; }
+.transferDialogClose { position: absolute; top: 12px; right: 12px; display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid #e5ebe7; border-radius: 6px; color: #52615a; background: #fff; cursor: pointer; }
+.transferDialogIcon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 50%; color: #0c765e; background: #e9f5ef; }
+.transferDialog .eyebrow { margin: 3px 0 0; }
+.transferDialog h2 { margin: 0; color: #203129; font-size: 19px; }
+.transferDialog > p:not(.eyebrow) { max-width: 34ch; margin: 0; color: #84918b; font-size: 12px; line-height: 1.6; }
+.transferRecipientName { margin-top: 6px; color: #203129; font-size: 18px; }
+.transferRecipientAccount { color: #84918b; font-size: 11px; text-transform: capitalize; }
+.transferDialogActions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+.transferCancelButton { min-height: 38px; padding: 0 14px; border: 1px solid #dfe7e2; border-radius: 7px; color: #52615a; background: #fff; cursor: pointer; font: inherit; font-size: 11px; font-weight: 650; }
+.pinInputGroup { display: flex; justify-content: center; gap: 10px; }
+.pinDigit { width: 52px; height: 56px; padding: 0; border: 1px solid #dfe7e2; border-radius: 9px; color: #203129; background: #fff; font: inherit; font-size: 23px; font-weight: 700; text-align: center; }
+.pinDigit:focus { border-color: #65a78b; outline: 2px solid rgba(31,130,96,.18); outline-offset: 1px; }
+.pinDigit:disabled { opacity: .6; }
+.pinDialogBackdrop { position: fixed; z-index: 80; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(15,31,25,.55); }
+.pinDialog { position: relative; display: grid; width: min(100%, 390px); justify-items: center; gap: 14px; padding: 28px 25px 24px; border: 1px solid #e7ece9; border-radius: 13px; background: #fff; box-shadow: 0 24px 70px rgba(0,0,0,.24); text-align: center; }
+.pinDialogClose { position: absolute; top: 11px; right: 11px; display: grid; width: 31px; height: 31px; place-items: center; border: 1px solid #e5ebe7; border-radius: 6px; color: #52615a; background: #fff; cursor: pointer; }
+.pinDialogClose:disabled { cursor: wait; opacity: .6; }
+.pinDialogIcon { display: grid; width: 46px; height: 46px; place-items: center; border-radius: 50%; color: #0c765e; background: #e9f5ef; }
+.pinDialog h2 { margin: 0; color: #203129; font-size: 18px; }
+.pinDialog > p:not(.pinDialogError) { max-width: 34ch; margin: 0; color: #84918b; font-size: 12px; line-height: 1.55; }
+.pinDialogError { max-width: 34ch; margin: 0; color: #a53d2d; font-size: 11px; line-height: 1.5; }
+.forgotPinLink { color: #17684f; font-size: 11px; font-weight: 650; text-decoration: none; }
+.forgotPinLink:hover { text-decoration: underline; }
+.beneficiaryPicker { display: grid; gap: 7px; }
+.beneficiaryPicker > label,.beneficiarySaveForm > label { display: grid; gap: 6px; color: #46564e; font-size: 10px; font-weight: 650; }
+.beneficiaryPicker select,.beneficiarySaveForm input { width: 100%; min-height: 39px; padding: 9px 10px; border: 1px solid #dfe7e2; border-radius: 6px; color: #203129; background: #fff; font: inherit; font-size: 11px; }
+.beneficiaryActions { display: flex; justify-content: flex-end; gap: 14px; }
+.beneficiaryTextButton { padding: 0; border: 0; color: #17684f; background: transparent; cursor: pointer; font: inherit; font-size: 10px; font-weight: 650; }
+.beneficiaryTextButton:disabled { cursor: wait; opacity: .6; }
+.beneficiarySaveForm { display: flex; align-items: flex-end; gap: 9px; }
+.beneficiarySaveForm > label { flex: 1; }
+.beneficiarySaveForm .primaryButton { min-height: 39px; flex: 0 0 auto; }
+.beneficiaryError { margin: 0; color: #a53d2d; font-size: 10px; line-height: 1.5; }
+
+:global([data-theme="dark"]) .app { color: #eff7f2; background: #0c1713; }
+:global([data-theme="dark"]) .topbar { border-color: rgba(232,245,237,.12); background: rgba(12,23,19,.94); }
+:global([data-theme="dark"]) .breadcrumb strong,
+:global([data-theme="dark"]) .pageHeading h1,
+:global([data-theme="dark"]) .sectionLabel h2,
+:global([data-theme="dark"]) .formHeading h2,
+:global([data-theme="dark"]) .accountIdentity strong,
+:global([data-theme="dark"]) .accountBalance,
+:global([data-theme="dark"]) .simpleRow strong,
+:global([data-theme="dark"]) .loanRow strong,
+:global([data-theme="dark"]) .transferHeading h2,
+:global([data-theme="dark"]) .transferDialog h2,
+:global([data-theme="dark"]) .transferRecipientName { color: #eff7f2; }
+:global([data-theme="dark"]) .accountList,
+:global([data-theme="dark"]) .listPanel,
+:global([data-theme="dark"]) .formPanel,
+:global([data-theme="dark"]) .loanHistory,
+:global([data-theme="dark"]) .emptyPanel,
+:global([data-theme="dark"]) .transferPanel { border-color: rgba(232,245,237,.12); background: #14251f; }
+:global([data-theme="dark"]) .accountRow,
+:global([data-theme="dark"]) .loanRow,
+:global([data-theme="dark"]) .simpleRow { border-color: rgba(232,245,237,.1); }
+:global([data-theme="dark"]) .notificationButton,
+:global([data-theme="dark"]) .iconButton,
+:global([data-theme="dark"]) .mobileMenuButton,
+:global([data-theme="dark"]) .copyNumberButton,
+:global([data-theme="dark"]) .accountActions button { border-color: rgba(232,245,237,.15); color: #c1d0c7; background: #1c3028; }
+:global([data-theme="dark"]) .formPanel label,
+:global([data-theme="dark"]) .transferForm label { color: #c1d0c7; }
+:global([data-theme="dark"]) .formPanel input,
+:global([data-theme="dark"]) .formPanel select,
+:global([data-theme="dark"]) .formPanel textarea,
+:global([data-theme="dark"]) .transferForm input,
+:global([data-theme="dark"]) .transferForm select { border-color: rgba(232,245,237,.15); color: #eff7f2; background: #0c1713; }
+:global([data-theme="dark"]) .transferForm input:disabled,
+:global([data-theme="dark"]) .transferForm select:disabled { background: #1c3028; }
+:global([data-theme="dark"]) .pinInstructions,
+:global([data-theme="dark"]) .confirmedRecipient { border-color: rgba(232,245,237,.13); color: #c1d0c7; background: #1a3027; }
+:global([data-theme="dark"]) .pinInstructions strong,
+:global([data-theme="dark"]) .confirmedRecipient > strong { color: #eff7f2; }
+:global([data-theme="dark"]) .transferDialog { border-color: rgba(232,245,237,.15); background: #14251f; }
+:global([data-theme="dark"]) .transferDialogClose { border-color: rgba(232,245,237,.15); color: #c1d0c7; background: #1c3028; }
+:global([data-theme="dark"]) .pinDigit { border-color: rgba(232,245,237,.15); color: #eff7f2; background: #0c1713; }
+:global([data-theme="dark"]) .pinDialog { border-color: rgba(232,245,237,.15); background: #14251f; }
+:global([data-theme="dark"]) .pinDialogClose { border-color: rgba(232,245,237,.15); color: #c1d0c7; background: #1c3028; }
+:global([data-theme="dark"]) .pinDialog h2 { color: #eff7f2; }
+:global([data-theme="dark"]) .pinDialog > p:not(.pinDialogError) { color: #a7b8ae; }
+:global([data-theme="dark"]) .forgotPinLink { color: #b8f36b; }
+:global([data-theme="dark"]) .beneficiaryPicker > label,
+:global([data-theme="dark"]) .beneficiarySaveForm > label { color: #c1d0c7; }
+:global([data-theme="dark"]) .beneficiaryPicker select,
+:global([data-theme="dark"]) .beneficiarySaveForm input { border-color: rgba(232,245,237,.15); color: #eff7f2; background: #0c1713; }
+:global([data-theme="dark"]) .beneficiaryTextButton { color: #b8f36b; }
+:global([data-theme="dark"]) .app :global(.themeToggle) { border-color: rgba(232,245,237,.15); color: #d7e4dc; background: #14251f; }
+.app :global(.themeToggle) { width: 35px; height: 35px; border-color: #e9eeeb; border-radius: 8px; color: #52615a; background: #fff; }
+
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); transition: transform .2s ease; }
+  .sidebarOpen { transform: translateX(0); box-shadow: 12px 0 28px rgba(0,0,0,.18); }
+  .closeMenuButton { position: absolute; top: 22px; right: 14px; display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; color: #e8f0ec; background: rgba(255,255,255,.06); cursor: pointer; }
+  .closeMenuButton:focus-visible { outline: 2px solid #b8ef76; outline-offset: 2px; }
+  .main { margin-left: 0; }
+  .mobileMenuButton { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid #e9eeeb; border-radius: 8px; color: #52615a; background: white; cursor: pointer; }
+  .topbar { justify-content: flex-start; gap: 12px; }
+  .breadcrumb { flex: 1; }
+  .loanLayout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 620px) {
+  .topbar { height: 59px; padding: 0 16px; }
+  .content { padding: 26px 16px; }
+  .pageHeading { align-items: flex-start; flex-direction: row; gap: 12px; }
+  .pageHeading > div { min-width: 0; }
+  .pageHeading h1 { font-size: 24px; }
+  .pageHeading p { max-width: 38ch; }
+  .pageHeading .primaryButton { flex: 0 0 auto; }
+  .accountRow { grid-template-columns: 38px minmax(0,1fr) auto; gap: 10px; padding: 14px 12px; }
+  .accountIcon { width: 36px; height: 36px; }
+  .accountBalance { font-size: 12px; }
+  .accountActions { grid-column: 2 / -1; justify-content: flex-end; }
+  .transferPanel { padding: 17px 14px; }
+  .transferDialog { padding: 28px 20px 20px; }
+  .loanRow { grid-template-columns: minmax(0,1fr) auto; gap: 10px; }
+  .loanRow time { grid-column: 1 / -1; }
+  .simpleRow { gap: 10px; }
+}

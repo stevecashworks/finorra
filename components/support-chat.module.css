@@ -1,0 +1,100 @@
+.customerChat,.supportSettings,.inbox {
+  border: 1px solid #e4ebe8;
+  border-radius: 10px;
+  background: #fff;
+}
+.customerChat { display: grid; max-width: 860px; gap: 18px; padding: 22px; }
+.customerChatHeading,.conversationHeader,.inboxHeading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.chatEyebrow { color: #188166; font-size: 9px; font-weight: 750; letter-spacing: .14em; }
+.customerChatHeading h2,.supportSettings h2,.inboxHeading h2,.conversationHeader h2 { margin: 6px 0 0; color: #20342d; font-size: 16px; font-weight: 650; }
+.customerChatHeading p,.supportSettings p { margin: 7px 0 0; color: #84918b; font-size: 11px; line-height: 1.6; }
+.availability { display: inline-flex; align-items: center; gap: 7px; padding: 7px 9px; border-radius: 20px; color: #31714f; background: #eaf5ed; font-size: 9px; white-space: nowrap; }
+.availability > span { width: 7px; height: 7px; border-radius: 50%; background: #3d9b69; }
+.availability.unavailable { color: #9a4840; background: #faedeb; }
+.availability.unavailable > span { background: #bf6157; }
+.messageList,.adminMessages { display: flex; min-height: 220px; max-height: 520px; flex-direction: column; gap: 12px; overflow-y: auto; padding: 14px; border: 1px solid #e9efec; border-radius: 8px; background: #f8faf9; }
+.message { display: grid; max-width: min(90%, 620px); gap: 5px; padding: 11px 13px; border: 1px solid #e3ebe6; border-radius: 9px; background: #fff; }
+.message > strong { color: #496052; font-size: 9px; }
+.message > p { overflow-wrap: anywhere; margin: 0; color: #31453d; font-size: 11px; line-height: 1.6; white-space: pre-wrap; }
+.message time { color: #89958f; font-size: 9px; }
+.customerMessage { align-self: flex-end; border-color: #cfe7d9; background: #eff8f2; }
+.agentMessage { align-self: flex-start; }
+.chatEmpty,.chatStatus,.inboxEmpty { display: grid; min-height: 120px; place-items: center; margin: 0; color: #84918b; font-size: 11px; text-align: center; }
+.customerReplyForm { display: grid; gap: 9px; }
+.customerReplyForm > label { color: #40564c; font-size: 10px; font-weight: 650; }
+.customerReplyForm textarea { width: 100%; min-height: 96px; padding: 10px 11px; border: 1px solid #dfe7e3; border-radius: 6px; color: #34473f; background: #fff; font: inherit; font-size: 11px; resize: vertical; }
+.customerReplyForm textarea:focus { outline: 2px solid #9acda6; outline-offset: 1px; }
+.replyFooter { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.replyFooter > span { color: #84918b; font-size: 9px; }
+.replyFooter button,.inboxHeading button,.inboxPagination button { min-height: 34px; padding: 0 12px; border: 0; border-radius: 6px; color: #fff; background: #18735c; cursor: pointer; font: inherit; font-size: 10px; font-weight: 650; }
+.replyFooter button:disabled,.inboxPagination button:disabled { cursor: not-allowed; opacity: .48; }
+.chatOffline { margin: 0; padding: 12px; border-radius: 6px; color: #8e3024; background: #fff0ed; font-size: 11px; }
+.chatError,.chatNotice,.supportError,.supportNotice { margin: 0; padding: 11px 13px; border-radius: 6px; font-size: 11px; line-height: 1.5; }
+.chatError,.supportError { color: #8e3024; background: #fff0ed; }
+.chatNotice,.supportNotice { color: #256548; background: #edf7f0; }
+.adminSupport { display: grid; gap: 18px; }
+.supportSettings { display: grid; gap: 16px; padding: 19px; }
+.settingsToggles { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.settingsToggles label { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; }
+.settingsToggles input { margin-top: 2px; accent-color: #18735c; }
+.settingsToggles span { display: grid; gap: 4px; }
+.settingsToggles strong { color: #40564c; font-size: 10px; }
+.settingsToggles small { color: #84918b; font-size: 9px; }
+.inbox { display: grid; min-height: 540px; grid-template-columns: minmax(250px, .75fr) minmax(0, 1.5fr); overflow: hidden; }
+.conversationList { display: flex; min-width: 0; flex-direction: column; border-right: 1px solid #e9efec; }
+.inboxHeading { align-items: center; padding: 15px; border-bottom: 1px solid #e9efec; }
+.inboxHeading h2 { margin: 0; font-size: 13px; }
+.inboxHeading span { display: block; margin-top: 4px; color: #84918b; font-size: 9px; }
+.inboxHeading button { min-height: 29px; padding: 0 9px; }
+.conversationItem { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 8px; padding: 12px 14px; border: 0; border-bottom: 1px solid #edf1ef; background: #fff; cursor: pointer; text-align: left; }
+.conversationItem:hover,.conversationSelected { background: #f2f8f4; }
+.conversationIdentity { display: grid; min-width: 0; gap: 4px; }
+.conversationIdentity strong,.conversationIdentity small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conversationIdentity strong { color: #354940; font-size: 10px; }
+.conversationIdentity small { color: #84918b; font-size: 9px; }
+.conversationPreview { grid-column: 1/-1; overflow: hidden; color: #697973; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.conversationItem time { grid-column: 1/-1; color: #89958f; font-size: 8px; }
+.unreadBadge { align-self: start; padding: 3px 6px; border-radius: 10px; color: #fff; background: #18735c; font-size: 8px; font-weight: 700; }
+.inboxPagination { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-top: auto; padding: 10px; color: #84918b; font-size: 9px; }
+.inboxPagination button { min-height: 27px; padding: 0 7px; }
+.conversationPanel { display: grid; min-width: 0; grid-template-rows: auto minmax(230px,1fr) auto; gap: 12px; padding: 15px; }
+.conversationHeader { align-items: center; padding-bottom: 12px; border-bottom: 1px solid #e9efec; }
+.conversationHeader h2 { margin: 0; font-size: 13px; }
+.conversationHeader a,.conversationHeader > span { display: block; margin-top: 5px; color: #84918b; font-size: 9px; overflow-wrap: anywhere; }
+.conversationHeader a { color: #18735c; text-decoration: none; }
+.adminMessages { min-height: 230px; max-height: 480px; }
+:global([data-theme="dark"]) .customerChat,
+:global([data-theme="dark"]) .supportSettings,
+:global([data-theme="dark"]) .inbox { border-color: rgba(232,245,237,.12); background: #14251f; }
+:global([data-theme="dark"]) .customerChatHeading h2,
+:global([data-theme="dark"]) .supportSettings h2,
+:global([data-theme="dark"]) .inboxHeading h2,
+:global([data-theme="dark"]) .conversationHeader h2,
+:global([data-theme="dark"]) .message > p { color: #e6f0e9; }
+:global([data-theme="dark"]) .messageList,
+:global([data-theme="dark"]) .adminMessages { border-color: rgba(232,245,237,.12); background: #0f1d17; }
+:global([data-theme="dark"]) .message { border-color: rgba(232,245,237,.12); background: #1a3027; }
+:global([data-theme="dark"]) .customerMessage { border-color: #315a43; background: #1b3c2d; }
+:global([data-theme="dark"]) .conversationList,
+:global([data-theme="dark"]) .inboxHeading,
+:global([data-theme="dark"]) .conversationHeader,
+:global([data-theme="dark"]) .conversationItem { border-color: rgba(232,245,237,.1); }
+:global([data-theme="dark"]) .conversationItem { background: #14251f; }
+:global([data-theme="dark"]) .conversationItem:hover,
+:global([data-theme="dark"]) .conversationSelected { background: #1a3027; }
+:global([data-theme="dark"]) .conversationIdentity strong,
+:global([data-theme="dark"]) .settingsToggles strong,
+:global([data-theme="dark"]) .customerReplyForm > label { color: #dce8e0; }
+:global([data-theme="dark"]) .customerReplyForm textarea { border-color: rgba(232,245,237,.16); color: #e6f0e9; background: #0f1d17; }
+@media (max-width: 800px) {
+  .inbox { grid-template-columns: 1fr; }
+  .conversationList { max-height: 300px; border-right: 0; border-bottom: 1px solid #e9efec; }
+  .conversationPanel { min-height: 450px; }
+}
+@media (max-width: 560px) {
+  .customerChat { padding: 14px; }
+  .customerChatHeading { display: grid; }
+  .availability { width: fit-content; }
+  .conversationPanel { padding: 12px; }
+  .conversationHeader { display: grid; }
+}

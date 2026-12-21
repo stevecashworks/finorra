@@ -25,7 +25,7 @@ function applyTheme(theme: Theme) {
 }
 
 export default function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useLayoutEffect(() => {
     let savedTheme: string | null = null;
@@ -35,9 +35,10 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
       console.error("Could not read the saved theme preference.", error);
     }
 
-    const initialTheme = savedTheme === "dark" ? "dark" : "light";
+    const initialTheme = savedTheme === "light" ? "light" : "dark";
     applyTheme(initialTheme);
-    setTheme(initialTheme);
+    const timeoutId = window.setTimeout(() => setTheme(initialTheme), 0);
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   const toggleTheme = useCallback(() => {

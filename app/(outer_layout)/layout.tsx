@@ -1,6 +1,6 @@
 import Footer from "@/components/footer";
 import Header from "@/components/header";
-import "./home/page.module.css";
+import "./home/page.css";
 
 export  default function Layout({children}:LayoutProps<"/">){
 return (

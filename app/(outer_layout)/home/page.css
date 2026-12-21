@@ -885,6 +885,68 @@
   color: rgba(255, 255, 255, .68);
 }
 
+.faqSection {
+  display: grid;
+  grid-template-columns: minmax(280px, .75fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: clamp(40px, 7vw, 88px);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 112px 0;
+  color: #101b2d;
+}
+
+.faqHeading {
+  position: sticky;
+  top: 120px;
+}
+
+.faqHeading h2 {
+  margin: 0;
+  font-size: clamp(42px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+
+.faqHeading > p {
+  max-width: 420px;
+  margin: 22px 0 0;
+  color: #647183;
+  line-height: 1.7;
+}
+
+.faqAccordion {
+  border-top: 1px solid #dfe8e3;
+}
+
+.faqItem {
+  border-bottom: 1px solid #dfe8e3;
+}
+
+.faqTrigger {
+  width: 100%;
+  min-height: 76px;
+  align-items: center;
+  padding: 18px 0;
+  color: #101b2d;
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+}
+
+.faqTrigger:hover {
+  color: #0b7a5b;
+  text-decoration: none;
+}
+
+.faqContent {
+  max-width: 620px;
+  padding: 0 44px 24px 0;
+  color: #647183;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
 .scrollReveal {
   opacity: 0;
   transform: translate3d(0, 34px, 0) scale(.99);
@@ -1219,6 +1281,15 @@
 @media (max-width: 900px) {
   .hero {
     min-height: 680px;
+  }
+
+  .faqSection {
+    grid-template-columns: 1fr;
+    padding: 82px 24px;
+  }
+
+  .faqHeading {
+    position: static;
   }
 
   .heroCard {
@@ -1646,6 +1717,28 @@
 
 [data-theme="dark"] .testimonialCardFeatured .testimonialPerson small {
   color: rgba(255, 255, 255, .68);
+}
+
+[data-theme="dark"] .faqSection {
+  color: var(--app-foreground);
+}
+
+[data-theme="dark"] .faqHeading > p,
+[data-theme="dark"] .faqContent {
+  color: var(--app-muted);
+}
+
+[data-theme="dark"] .faqAccordion,
+[data-theme="dark"] .faqItem {
+  border-color: var(--app-border);
+}
+
+[data-theme="dark"] .faqTrigger {
+  color: var(--app-foreground);
+}
+
+[data-theme="dark"] .faqTrigger:hover {
+  color: #b8f36b;
 }
 
 [data-theme="dark"] .testimonialCard:hover {

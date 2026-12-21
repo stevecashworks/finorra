@@ -1,0 +1,154 @@
+.root {
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar {
+  width: 100%;
+  min-width: 0;
+}
+
+.sidebar .trigger {
+  width: 100%;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid #b8ef76;
+  outline-offset: 3px;
+}
+
+.avatar {
+  position: relative;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(145deg, #edb69c, #ad735c);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.avatarImage {
+  object-fit: cover;
+}
+
+.topbar .trigger {
+  gap: 5px;
+  padding: 2px;
+  border-radius: 20px;
+}
+
+.topbar .avatar {
+  width: 32px;
+  height: 32px;
+}
+
+.chevron {
+  flex: 0 0 auto;
+  color: #93a49c;
+}
+
+.topbar .chevron {
+  color: #64736c;
+}
+
+.profileText {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+}
+
+.profileText strong {
+  overflow: hidden;
+  color: #f5f8f6;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profileText span {
+  color: #91a29a;
+  font-size: 10px;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  z-index: 50;
+  width: min(260px, calc(100vw - 32px));
+  padding: 8px;
+  border: 1px solid #e4ebe7;
+  border-radius: 12px;
+  color: #203129;
+  background: #fff;
+  box-shadow: 0 14px 36px rgb(16 38 29 / 18%);
+}
+
+.sidebar .menu {
+  right: auto;
+  left: 0;
+}
+
+.identity {
+  display: grid;
+  gap: 4px;
+  padding: 10px 10px 12px;
+  border-bottom: 1px solid #edf1ef;
+}
+
+.identity strong {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.identity span {
+  overflow: hidden;
+  color: #84918b;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logout {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 9px;
+  margin-top: 5px;
+  padding: 10px;
+  border: 0;
+  border-radius: 7px;
+  color: #a2352c;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+}
+
+.logout:hover,
+.logout:focus-visible {
+  outline: none;
+  background: #fff1ef;
+}

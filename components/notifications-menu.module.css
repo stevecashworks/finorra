@@ -1,0 +1,59 @@
+.root { position: relative; }
+.trigger { position: relative; display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid #e6ece8; border-radius: 8px; color: #52615a; background: #fff; cursor: pointer; }
+.badge { position: absolute; top: -6px; right: -7px; display: grid; min-width: 17px; height: 17px; place-items: center; padding: 0 4px; border: 2px solid #fff; border-radius: 9px; color: #fff; background: #c34836; font-size: 9px; font-weight: 750; line-height: 1; }
+.panel { position: absolute; z-index: 60; top: calc(100% + 10px); right: 0; width: min(390px, calc(100vw - 28px)); max-height: min(520px, calc(100vh - 90px)); overflow: auto; border: 1px solid #e2e9e5; border-radius: 10px; background: #fff; box-shadow: 0 14px 40px rgba(20, 37, 31, .16); }
+.heading { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 16px; border-bottom: 1px solid #edf1ef; background: #fff; }
+.heading h2 { margin: 0 0 4px; color: #203129; font-size: 14px; }
+.heading span { color: #84918b; font-size: 10px; }
+.markAll,.markOne { display: inline-flex; align-items: center; gap: 5px; border: 0; color: #17684f; background: transparent; cursor: pointer; font: inherit; font-size: 10px; font-weight: 650; white-space: nowrap; }
+.list { display: grid; }
+.item { display: grid; grid-template-columns: 30px minmax(0, 1fr) 24px; align-items: start; gap: 10px; padding: 13px 15px; border-bottom: 1px solid #edf1ef; }
+.item:last-child { border-bottom: 0; }
+.unread { background: #f5faf6; }
+.icon { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; color: #17684f; background: #e4f2e8; }
+.details { display: grid; gap: 4px; min-width: 0; }
+.details strong { color: #203129; font-size: 11px; }
+.details p { margin: 0; color: #64746c; font-size: 10px; line-height: 1.5; }
+.details p b { color: #203129; }
+.details time,.details small { overflow-wrap: anywhere; color: #84918b; font-size: 9px; }
+.markOne { justify-content: center; width: 24px; height: 24px; padding: 0; border-radius: 5px; }
+.markOne:hover,.markAll:hover { background: #e9f5ef; }
+.empty { margin: 0; padding: 20px 16px; color: #84918b; font-size: 11px; text-align: center; }
+.error { margin: 0; padding: 10px 15px; color: #8e3024; background: #fff0ed; font-size: 10px; }
+.seeAll { display: block; padding: 12px 15px; border-top: 1px solid #edf1ef; color: #17684f; font-size: 11px; font-weight: 650; text-align: center; text-decoration: none; }
+.seeAll:hover { background: #f5faf6; }
+.unreadDialog { position: fixed; z-index: 70; top: 78px; right: 24px; display: grid; width: min(310px, calc(100vw - 32px)); gap: 8px; padding: 16px 38px 15px 16px; border: 1px solid #dfe9e3; border-radius: 9px; color: #203129; background: #fff; box-shadow: 0 12px 36px rgba(20,37,31,.18); font-size: 12px; }
+.unreadDialog a { color: #17684f; font-size: 11px; font-weight: 650; text-decoration: none; }
+.dismissDialog { position: absolute; top: 8px; right: 8px; display: grid; width: 25px; height: 25px; place-items: center; border: 0; border-radius: 5px; color: #64746c; background: transparent; cursor: pointer; font-size: 20px; line-height: 1; }
+.dismissDialog:hover { background: #edf4ef; }
+:global([data-theme="dark"]) .trigger { border-color: rgba(232,245,237,.16); color: #d3e2d9; background: #14251f; }
+:global([data-theme="dark"]) .badge { border-color: #14251f; }
+:global([data-theme="dark"]) .panel,:global([data-theme="dark"]) .heading { border-color: rgba(232,245,237,.12); background: #14251f; }
+:global([data-theme="dark"]) .heading h2,:global([data-theme="dark"]) .details strong,:global([data-theme="dark"]) .details p b { color: #eff7f2; }
+:global([data-theme="dark"]) .item,:global([data-theme="dark"]) .seeAll { border-color: rgba(232,245,237,.1); }
+:global([data-theme="dark"]) .unread { background: #1b4033; }
+:global([data-theme="dark"]) .details p,:global([data-theme="dark"]) .details time,:global([data-theme="dark"]) .details small,:global([data-theme="dark"]) .empty { color: #a7b8ae; }
+:global([data-theme="dark"]) .seeAll { color: #b8f36b; }
+:global([data-theme="dark"]) .seeAll:hover { background: #1c3028; }
+:global([data-theme="dark"]) .unreadDialog { border-color: rgba(232,245,237,.16); color: #eff7f2; background: #14251f; }
+:global([data-theme="dark"]) .unreadDialog a { color: #b8f36b; }
+:global([data-theme="dark"]) .dismissDialog { color: #c1d0c7; }
+.pageList { overflow: hidden; border: 1px solid #e7ece9; border-radius: 9px; background: #fff; }
+.pageHeading { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 19px; border-bottom: 1px solid #edf1ef; }
+.pageHeading h2 { margin: 0 0 4px; color: #203129; font-size: 14px; }
+.pageHeading p { margin: 0; color: #84918b; font-size: 10px; }
+.pageItems { display: grid; }
+.pageItem { display: grid; grid-template-columns: 30px minmax(0, 1fr) 24px; align-items: start; gap: 12px; padding: 16px 19px; border-bottom: 1px solid #edf1ef; }
+.pageItem:last-child { border-bottom: 0; }
+.pageUnread { background: #f5faf6; }
+.pageDetails { display: grid; gap: 5px; min-width: 0; }
+.pageDetails strong { color: #203129; font-size: 12px; }
+.pageDetails p { margin: 0; color: #64746c; font-size: 11px; line-height: 1.5; }
+.pageDetails p b { color: #203129; }
+.pageDetails time,.pageDetails small { overflow-wrap: anywhere; color: #84918b; font-size: 10px; }
+:global([data-theme="dark"]) .pageList { border-color: rgba(232,245,237,.12); background: #14251f; }
+:global([data-theme="dark"]) .pageHeading,:global([data-theme="dark"]) .pageItem { border-color: rgba(232,245,237,.1); }
+:global([data-theme="dark"]) .pageHeading h2,:global([data-theme="dark"]) .pageDetails strong,:global([data-theme="dark"]) .pageDetails p b { color: #eff7f2; }
+:global([data-theme="dark"]) .pageHeading p,:global([data-theme="dark"]) .pageDetails p,:global([data-theme="dark"]) .pageDetails time,:global([data-theme="dark"]) .pageDetails small { color: #a7b8ae; }
+:global([data-theme="dark"]) .pageUnread { background: #1b4033; }
+@media (max-width: 620px) { .unreadDialog { top: 68px; right: 16px; } }

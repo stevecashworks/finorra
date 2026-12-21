@@ -13,6 +13,12 @@ import {
 } from "recharts";
 import RevealSection from "@/components/reveal-section";
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
   ArrowRight,
   BadgeCheck,
   Building2,
@@ -95,7 +101,7 @@ export default function HomePage() {
             the future you want.
           </p>
           <div className="heroActions">
-            <a className="primaryCta" href="#open-account">
+            <a className="primaryCta" href="/open-account">
               Open an account
               <ArrowRight size={18} />
             </a>
@@ -170,7 +176,7 @@ export default function HomePage() {
             Set a goal, automate your contributions, and watch your savings
             grow with competitive rates and no hidden fees.
           </p>
-          <a href="#open-account">
+          <a href="/open-account">
             Start saving <ArrowRight size={18} />
           </a>
         </div>
@@ -266,7 +272,7 @@ export default function HomePage() {
               <div><strong>Instant insights</strong><span>Know what changed, right away</span></div>
             </article>
           </div>
-          <a href="#open-account">
+          <a href="/open-account">
             Explore everyday banking <ArrowRight size={18} />
           </a>
         </div>
@@ -424,10 +430,75 @@ export default function HomePage() {
             <li><ShieldCheck size={18} /> Fraud monitoring around the clock</li>
             <li><CreditCard size={18} /> Virtual and physical cards</li>
           </ul>
-          <a className="darkCta" href="#open-account">
+          <a className="darkCta" href="/open-account">
             Get your card <ArrowRight size={18} />
           </a>
         </div>
+      </RevealSection>
+
+      <RevealSection className="faqSection" id="faq">
+        <div className="faqHeading">
+          <span className="sectionLabel">QUESTIONS & ANSWERS</span>
+          <h2>Helpful answers,<br />without the jargon.</h2>
+          <p>
+            Learn how Finorra can simplify everyday banking and where
+            responsible AI could make the experience even more useful.
+          </p>
+        </div>
+        <Accordion defaultValue={["faq-ai"]} className="faqAccordion">
+          <AccordionItem value="faq-ai" className="faqItem">
+            <AccordionTrigger className="faqTrigger">
+              How could AI improve Finorra?
+            </AccordionTrigger>
+            <AccordionContent className="faqContent">
+              AI could turn account activity into useful, personalized insights:
+              explain spending patterns, forecast upcoming cash flow, suggest
+              achievable savings plans, and surface the right support before a
+              user needs to search for it.
+            </AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="faq-spending" className="faqItem">
+            <AccordionTrigger className="faqTrigger">
+              Can AI help me understand my spending?
+            </AccordionTrigger>
+            <AccordionContent className="faqContent">
+              Yes. It can categorize transactions, identify recurring charges,
+              highlight unusual changes, and give a plain-language summary of
+              what changed in a budget or account.
+            </AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="faq-fraud" className="faqItem">
+            <AccordionTrigger className="faqTrigger">
+              How could AI make banking safer?
+            </AccordionTrigger>
+            <AccordionContent className="faqContent">
+              AI models can detect suspicious activity, adapt fraud alerts to
+              normal customer behavior, and help verify payments in real time.
+              Important decisions would remain secured with clear human support
+              and appropriate safeguards.
+            </AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="faq-support" className="faqItem">
+            <AccordionTrigger className="faqTrigger">
+              How would AI support customers?
+            </AccordionTrigger>
+            <AccordionContent className="faqContent">
+              A secure AI assistant could answer account questions, guide users
+              through card controls or transfers, summarize statements, and route
+              complex cases to a specialist with the relevant context.
+            </AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="faq-business" className="faqItem">
+            <AccordionTrigger className="faqTrigger">
+              What AI tools could help business customers?
+            </AccordionTrigger>
+            <AccordionContent className="faqContent">
+              Small businesses could benefit from invoice reminders, cash-flow
+              forecasts, expense summaries, tax-document preparation, and
+              automated bookkeeping review that is easy to audit.
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
       </RevealSection>
 
       <RevealSection className="finalCta">
@@ -435,7 +506,7 @@ export default function HomePage() {
           <span>Ready when you are.</span>
           <h2>Move your money forward.</h2>
         </div>
-        <a href="#open-account">
+        <a href="/open-account">
           Open an account <ArrowRight size={18} />
         </a>
       </RevealSection>

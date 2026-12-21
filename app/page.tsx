@@ -1,27 +1,37 @@
 
-"use client"
-import {BallTriangle} from "react-loader-spinner"
-import {redirect} from "next/navigation"
-import {useEffect} from "react"
+import { Suspense, type ReactNode } from "react";
+import { auth } from "@/auth";
+import { redirect } from "next/navigation";
+import { connection } from "next/server";
 
-
-export default function Home() {
-  useEffect(()=>{
-    setTimeout( ()=>{redirect("/home")},3000)
-  },[])
+export default function IndexPage() {
   return (
-    <div className="flex w-screen h-screen items-center justify-center">
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center">
+          <p role="status">Checking your account…</p>
+        </main>
+      }
+    >
+      <RouteAuthenticatedUser />
+    </Suspense>
+  );
+}
 
-    <BallTriangle
-height={100}
-width={100}
-radius={5}
-color="#4fa94d"
-ariaLabel="ball-triangle-loading"
-wrapperStyle={{}}
-wrapperClass=""
-visible={true}
-/>
-    </div>
-     );
+async function RouteAuthenticatedUser(): Promise<ReactNode> {
+  await connection();
+  const session = await auth();
+
+  if (!session?.user?.email) {
+    redirect("/home");
+  }
+
+  if (session.user.role === "admin") {
+    redirect(
+      session.user.authProvider === "credentials" ? "/admin" : "/login",
+    );
+  }
+
+  redirect("/dashboard");
+  return null;
 }
