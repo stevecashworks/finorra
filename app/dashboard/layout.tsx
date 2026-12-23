@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
+import SupportChatWidget from "@/components/support-chat-widget";
 
 export const instant = false;
 
@@ -36,5 +37,10 @@ async function RequireCustomerSession({ children }: { children: ReactNode }) {
     redirect("/login?status=suspended");
   }
 
-  return children;
+  return (
+    <>
+      {children}
+      <SupportChatWidget />
+    </>
+  );
 }

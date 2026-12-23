@@ -1,8 +1,17 @@
 "use client";
 
-import { FormEvent, useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import type { SupportMessage } from "@/lib/support-chat";
 import styles from "./support-chat.module.css";
+
+class SupportRequestError extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message);
+    this.name = "SupportRequestError";
+  }
+}
 
 type ConversationResult = {
   enabled: boolean;
@@ -15,24 +24,32 @@ type ConversationResult = {
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, init);
   const result = await response.json() as T & { error?: string };
-  if (!response.ok) throw new Error(result.error || "Could not load support chat.");
+  if (!response.ok) {
+    throw new SupportRequestError(
+      result.error || "Could not load support chat.",
+      response.status,
+    );
+  }
   return result;
 }
 
-export default function CustomerSupportChat() {
+export default function CustomerSupportChat({ compact = false }: { compact?: boolean }) {
   const [messages, setMessages] = useState<SupportMessage[]>([]);
   const [enabled, setEnabled] = useState(true);
   const [loaded, setLoaded] = useState(false);
+  const [needsSignIn, setNeedsSignIn] = useState(false);
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const messageInputId = compact ? "support-message-widget" : "support-message";
 
   const refresh = useCallback(async () => {
     try {
       const result = await requestJson<ConversationResult>("/api/support", { cache: "no-store" });
       setMessages(result.conversation.messages || []);
       setEnabled(result.enabled);
+      setNeedsSignIn(false);
       setError("");
       if (result.conversation.unreadCustomerCount) {
         await requestJson("/api/support", {
@@ -43,6 +60,12 @@ export default function CustomerSupportChat() {
         window.dispatchEvent(new Event("finorra:notifications-updated"));
       }
     } catch (requestError) {
+      if (requestError instanceof SupportRequestError && requestError.status === 401) {
+        setNeedsSignIn(true);
+        setMessages([]);
+        setError("");
+        return;
+      }
       setError(requestError instanceof Error ? requestError.message : "Could not load support chat.");
     } finally {
       setLoaded(true);
@@ -76,6 +99,11 @@ export default function CustomerSupportChat() {
       setNotice(result.emailWarning || "Message sent. A support agent will reply here.");
       await refresh();
     } catch (requestError) {
+      if (requestError instanceof SupportRequestError && requestError.status === 401) {
+        setNeedsSignIn(true);
+        setError("");
+        return;
+      }
       setError(requestError instanceof Error ? requestError.message : "Could not send your message.");
     } finally {
       setPending(false);
@@ -83,7 +111,10 @@ export default function CustomerSupportChat() {
   };
 
   return (
-    <section className={styles.customerChat} aria-label="Customer support chat">
+    <section
+      className={`${styles.customerChat} ${compact ? styles.customerChatCompact : ""}`}
+      aria-label="Customer support chat"
+    >
       <header className={styles.customerChatHeading}>
         <div>
           <span className={styles.chatEyebrow}>FINORRA SUPPORT</span>
@@ -94,51 +125,63 @@ export default function CustomerSupportChat() {
           <span /> {enabled ? "Support available" : "Chat unavailable"}
         </span>
       </header>
-      {error && <p className={styles.chatError} role="alert">{error}</p>}
-      {notice && <p className={styles.chatNotice} role="status">{notice}</p>}
-      {!loaded ? (
-        <p className={styles.chatStatus} role="status">Loading your conversation…</p>
-      ) : (
-        <div className={styles.messageList} aria-live="polite" aria-label="Conversation messages">
-          {!messages.length ? (
-            <p className={styles.chatEmpty}>No messages yet. Send us a message if you need help.</p>
-          ) : messages.map((item) => (
-            <article
-              className={`${styles.message} ${item.sender === "customer" ? styles.customerMessage : styles.agentMessage}`}
-              key={item.id}
-            >
-              <strong>{item.sender === "customer" ? "You" : "Finorra support"}</strong>
-              <p>{item.message}</p>
-              <time dateTime={new Date(item.createdAt).toISOString()}>
-                {new Date(item.createdAt).toLocaleString()}
-              </time>
-            </article>
-          ))}
-        </div>
-      )}
-      {enabled ? (
-        <form className={styles.customerReplyForm} onSubmit={sendMessage}>
-          <label htmlFor="support-message">Your message</label>
-          <textarea
-            id="support-message"
-            maxLength={4000}
-            onChange={(event) => setMessage(event.target.value)}
-            placeholder="How can we help?"
-            required
-            rows={4}
-            value={message}
-          />
-          <div className={styles.replyFooter}>
-            <span>{message.length}/4000</span>
-            <button disabled={pending || !message.trim()} type="submit">
-              {pending ? "Sending…" : "Send message"}
-            </button>
+      {needsSignIn ? (
+        <div className={styles.signInPrompt}>
+          <p>Sign in or create an account to chat with our support team.</p>
+          <div>
+            <Link href="/login">Sign in</Link>
+            <Link href="/open-account">Create an account</Link>
           </div>
-        </form>
+        </div>
       ) : (
-        <p className={styles.chatOffline}>
-          Support chat is temporarily unavailable. Please try again later.
-        </p>
+        <>
+          {error && <p className={styles.chatError} role="alert">{error}</p>}
+          {notice && <p className={styles.chatNotice} role="status">{notice}</p>}
+          {!loaded ? (
+            <p className={styles.chatStatus} role="status">Loading your conversation…</p>
+          ) : (
+            <div className={styles.messageList} aria-live="polite" aria-label="Conversation messages">
+              {!messages.length ? (
+                <p className={styles.chatEmpty}>No messages yet. Send us a message if you need help.</p>
+              ) : messages.map((item) => (
+                <article
+                  className={`${styles.message} ${item.sender === "customer" ? styles.customerMessage : styles.agentMessage}`}
+                  key={item.id}
+                >
+                  <strong>{item.sender === "customer" ? "You" : "Finorra support"}</strong>
+                  <p>{item.message}</p>
+                  <time dateTime={new Date(item.createdAt).toISOString()}>
+                    {new Date(item.createdAt).toLocaleString()}
+                  </time>
+                </article>
+              ))}
+            </div>
+          )}
+          {enabled ? (
+            <form className={styles.customerReplyForm} onSubmit={sendMessage}>
+              <label htmlFor={messageInputId}>Your message</label>
+              <textarea
+                id={messageInputId}
+                maxLength={4000}
+                onChange={(event) => setMessage(event.target.value)}
+                placeholder="How can we help?"
+                required
+                rows={4}
+                value={message}
+              />
+              <div className={styles.replyFooter}>
+                <span>{message.length}/4000</span>
+                <button disabled={pending || !message.trim()} type="submit">
+                  {pending ? "Sending…" : "Send message"}
+                </button>
+              </div>
+            </form>
+          ) : (
+            <p className={styles.chatOffline}>
+              Support chat is temporarily unavailable. Please try again later.
+            </p>
+          )}
+        </>
       )}
     </section>
   );

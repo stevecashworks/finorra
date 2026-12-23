@@ -4,6 +4,8 @@
   background: #fff;
 }
 .customerChat { display: grid; max-width: 860px; gap: 18px; padding: 22px; }
+.customerChatCompact { max-width: none; gap: 12px; padding: 16px; border: 0; border-radius: 0; }
+.customerChatCompact .messageList { min-height: 150px; max-height: 250px; }
 .customerChatHeading,.conversationHeader,.inboxHeading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .chatEyebrow { color: #188166; font-size: 9px; font-weight: 750; letter-spacing: .14em; }
 .customerChatHeading h2,.supportSettings h2,.inboxHeading h2,.conversationHeader h2 { margin: 6px 0 0; color: #20342d; font-size: 16px; font-weight: 650; }
@@ -32,6 +34,11 @@
 .chatError,.chatNotice,.supportError,.supportNotice { margin: 0; padding: 11px 13px; border-radius: 6px; font-size: 11px; line-height: 1.5; }
 .chatError,.supportError { color: #8e3024; background: #fff0ed; }
 .chatNotice,.supportNotice { color: #256548; background: #edf7f0; }
+.signInPrompt { display: grid; gap: 14px; padding: 18px; border: 1px solid #e9efec; border-radius: 8px; background: #f8faf9; }
+.signInPrompt p { margin: 0; color: #52635b; font-size: 12px; line-height: 1.6; }
+.signInPrompt > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.signInPrompt a { display: inline-flex; min-height: 34px; align-items: center; padding: 0 12px; border-radius: 6px; color: #18735c; background: #eaf5ed; font-size: 11px; font-weight: 650; text-decoration: none; }
+.signInPrompt a:first-child { color: #fff; background: #18735c; }
 .adminSupport { display: grid; gap: 18px; }
 .supportSettings { display: grid; gap: 16px; padding: 19px; }
 .settingsToggles { display: flex; flex-wrap: wrap; gap: 12px 24px; }
@@ -86,6 +93,8 @@
 :global([data-theme="dark"]) .settingsToggles strong,
 :global([data-theme="dark"]) .customerReplyForm > label { color: #dce8e0; }
 :global([data-theme="dark"]) .customerReplyForm textarea { border-color: rgba(232,245,237,.16); color: #e6f0e9; background: #0f1d17; }
+:global([data-theme="dark"]) .signInPrompt { border-color: rgba(232,245,237,.12); background: #0f1d17; }
+:global([data-theme="dark"]) .signInPrompt p { color: #c4d2c9; }
 @media (max-width: 800px) {
   .inbox { grid-template-columns: 1fr; }
   .conversationList { max-height: 300px; border-right: 0; border-bottom: 1px solid #e9efec; }
@@ -93,6 +102,7 @@
 }
 @media (max-width: 560px) {
   .customerChat { padding: 14px; }
+  .customerChatCompact { padding: 14px; }
   .customerChatHeading { display: grid; }
   .availability { width: fit-content; }
   .conversationPanel { padding: 12px; }
