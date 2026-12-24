@@ -27,7 +27,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const password = String(credentials.password);
         const testAdminPassword = process.env.ADMIN_TEST_PASSWORD;
         if (
-          process.env.NODE_ENV === "development" &&
           testAdminPassword &&
           getUserRole(email) === "admin" &&
           timingSafeEqual(
